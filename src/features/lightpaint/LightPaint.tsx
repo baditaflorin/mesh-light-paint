@@ -34,7 +34,10 @@ function isPattern(v: unknown): v is PatternId {
 }
 
 export function LightPaint({ roomId, pattern, hue, speed, offset, onSharedBrush }: Props) {
+  // Connected to the room, from the first start on.
   const [armed, setArmed] = useState(false);
+  // The light is on: the camera sees this screen, so it shows the pattern and nothing else.
+  const [lit, setLit] = useState(false);
   const [peers, setPeers] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   // Latest shared brush, read by the render loop. Starts from local props and
@@ -139,7 +142,7 @@ export function LightPaint({ roomId, pattern, hue, speed, offset, onSharedBrush 
 
   // Render loop
   useEffect(() => {
-    if (!mesh) return undefined;
+    if (!mesh || !lit) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const ctx = canvas.getContext("2d");
@@ -175,10 +178,10 @@ export function LightPaint({ roomId, pattern, hue, speed, offset, onSharedBrush 
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
-  }, [mesh, pattern, hue, speed, offset]);
+  }, [mesh, lit, pattern, hue, speed, offset]);
 
-  if (!armed) {
-    return (
+  return (
+    <>
       <div className="lightpaint-arm">
         <h1>mesh-light-paint</h1>
         <p>
@@ -186,38 +189,59 @@ export function LightPaint({ roomId, pattern, hue, speed, offset, onSharedBrush 
           (tripod, 4–10 s, bulb or night mode), then wave these phones across the frame. All
           patterns are driven by mesh time, so trails line up coherently in the photo.
         </p>
-        <button type="button" className="lightpaint-arm-button" onClick={() => setArmed(true)}>
+        <p>While the light runs, the screen shows nothing else. Tap it to stop.</p>
+        <button
+          type="button"
+          className="lightpaint-arm-button"
+          onClick={() => {
+            setArmed(true);
+            setLit(true);
+          }}
+        >
           Start light painting
         </button>
-        <p className="lightpaint-hint">
-          Pattern <code>{pattern}</code> · hue {hue}° · speed {speed.toFixed(2)} · offset{" "}
-          {offset.toFixed(2)}
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="lightpaint-stage">
-      <canvas ref={canvasRef} className="lightpaint-canvas" />
-      <div
-        className="lightpaint-hud"
-        data-pattern={pattern}
-        data-hue={hue}
-        data-speed={speed.toFixed(2)}
-      >
-        <span className="lightpaint-hud-pattern">{pattern}</span>
-        <span aria-hidden="true">·</span>
-        <span>hue {hue}°</span>
-        <span aria-hidden="true">·</span>
-        <span>×{speed.toFixed(2)}</span>
-        <span aria-hidden="true">·</span>
-        {peers === 0 ? (
-          <span className="lightpaint-hud-solo">solo — tap Invite to add a phone</span>
+        {armed ? (
+          <>
+            <div
+              className="lightpaint-hud"
+              data-pattern={pattern}
+              data-hue={hue}
+              data-speed={speed.toFixed(2)}
+            >
+              <span className="lightpaint-hud-pattern">{pattern}</span>
+              <span aria-hidden="true">·</span>
+              <span>hue {hue}°</span>
+              <span aria-hidden="true">·</span>
+              <span>×{speed.toFixed(2)}</span>
+              <span aria-hidden="true">·</span>
+              {peers === 0 ? (
+                <span className="lightpaint-hud-solo">solo — tap Invite to add a phone</span>
+              ) : (
+                <span>{peers + 1} brushes synced</span>
+              )}
+            </div>
+            <p className="lightpaint-hint">
+              Change the pattern, the color or the speed in ⚙ here, and the phones that are lit
+              change at the same moment.
+            </p>
+          </>
         ) : (
-          <span>{peers + 1} brushes synced</span>
+          <p className="lightpaint-hint">
+            Pattern <code>{pattern}</code> · hue {hue}° · speed {speed.toFixed(2)} · offset{" "}
+            {offset.toFixed(2)}
+          </p>
         )}
       </div>
-    </div>
+      {lit ? (
+        <button
+          type="button"
+          className="lightpaint-stage"
+          aria-label="Stop the light"
+          onClick={() => setLit(false)}
+        >
+          <canvas ref={canvasRef} className="lightpaint-canvas" />
+        </button>
+      ) : null}
+    </>
   );
 }
