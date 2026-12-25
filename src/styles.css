@@ -69,8 +69,8 @@ body,
   letter-spacing: 0.02em;
 }
 
-.lightpaint-hint {
-  margin-top: 1.5rem;
+.lightpaint-arm .lightpaint-hint {
+  margin: 1.2rem 0 0;
   font-size: 0.85rem;
   color: var(--muted);
 }
@@ -81,10 +81,17 @@ body,
   border-radius: 4px;
 }
 
+/* Above everything, also Invite, ⚙ and the line at the bottom: the camera must see only light. */
 .lightpaint-stage {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 70;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
   background: #000;
+  cursor: none;
 }
 
 .lightpaint-canvas {
@@ -95,21 +102,13 @@ body,
 }
 
 .lightpaint-hud {
-  position: absolute;
-  top: max(env(safe-area-inset-top), 0.6rem);
-  left: 0.6rem;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.4rem;
-  align-items: center;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.85);
-  background: rgba(0, 0, 0, 0.55);
-  padding: 0.3em 0.65em;
-  border-radius: 999px;
-  backdrop-filter: blur(8px);
-  pointer-events: none;
-  z-index: 3;
 }
 
 .lightpaint-hud-solo {

@@ -37,6 +37,14 @@ test("peer A's pattern + speed selection propagates to peer B", async ({ browser
     await expect(a.locator(".lightpaint-hud")).toHaveAttribute("data-pattern", "stripes");
     await expect(b.locator(".lightpaint-hud")).toHaveAttribute("data-pattern", "stripes");
 
+    // While the light runs, nothing else is on the screen: Invite, ⚙ and the bottom line are under
+    // it, and a tap in their place stops the light.
+    const light = a.getByRole("button", { name: "Stop the light" });
+    const box = await light.boundingBox();
+    expect(box).toEqual({ x: 0, y: 0, ...a.viewportSize()! });
+    await light.click({ position: { x: box!.width - 30, y: 30 } });
+    await expect(light).toHaveCount(0);
+
     // Peer A opens settings and picks "spiral".
     const aDrawer = a.locator(".mesh-settings-drawer, .settings-drawer");
     if ((await aDrawer.count()) === 0) {
@@ -65,6 +73,7 @@ test("peer A's pattern + speed selection propagates to peer B", async ({ browser
     // Hue is the third part of the shared brush — without it the trails line up
     // in shape/speed but clash in colour, so confirm it crosses too. Drive it
     // from peer B this time to prove the brush is shared in both directions.
+    await b.getByRole("button", { name: "Stop the light" }).click();
     const bDrawer = b.locator(".mesh-settings-drawer, .settings-drawer");
     if ((await bDrawer.count()) === 0) {
       await b.getByLabel("Open settings").click();

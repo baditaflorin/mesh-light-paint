@@ -9,10 +9,13 @@
 
 **Live:** https://baditaflorin.github.io/mesh-light-paint/
 
-**Try it in 10 seconds:** open the link in two browser tabs, tap **Start
-light painting** in both, then open ⚙ in one tab and pick a pattern — the
-other tab instantly switches to the same pattern, hue, and speed. That shared
-brush is the whole point.
+**Try it in 10 seconds:** open the link in two browser windows, tap **Start
+light painting** in both, tap the light in one of them to stop it, then open ⚙
+there and pick a pattern — the other window, still lit, instantly switches to
+the same pattern, hue, and speed. That shared brush is the whole point.
+
+While the light runs, the screen shows only the light: no text, no buttons, so
+nothing else gets into the photo. A tap stops it; the phone stays in the room.
 
 For the real photo: open the link on every phone, pick a pattern (stripes /
 gradient / dots / spiral), set up a long exposure on your camera (tripod,
