@@ -213,7 +213,7 @@ export function LightPaint({ roomId, pattern, hue, speed, offset, onSharedBrush 
         <span>×{speed.toFixed(2)}</span>
         <span aria-hidden="true">·</span>
         {peers === 0 ? (
-          <span className="lightpaint-hud-solo">solo — open on another phone to sync</span>
+          <span className="lightpaint-hud-solo">solo — tap Invite to add a phone</span>
         ) : (
           <span>{peers + 1} brushes synced</span>
         )}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { LightPaint } from "./features/lightpaint/LightPaint";
 import { PATTERN_IDS, type PatternId } from "./features/lightpaint/patterns";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
@@ -13,9 +13,6 @@ const STORAGE = {
   offset: `${appConfig.storagePrefix}:offset`,
 };
 
-function readString(key: string, fallback: string): string {
-  return localStorage.getItem(key) ?? fallback;
-}
 function readNumber(key: string, fallback: number): number {
   const raw = localStorage.getItem(key);
   if (raw === null) return fallback;
@@ -29,7 +26,7 @@ function readPattern(key: string, fallback: PatternId): PatternId {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [pattern, setPattern] = useState<PatternId>(() => readPattern(STORAGE.pattern, "stripes"));
   const [hue, setHue] = useState(() => readNumber(STORAGE.hue, 30));
   const [speed, setSpeed] = useState(() => readNumber(STORAGE.speed, 1));
